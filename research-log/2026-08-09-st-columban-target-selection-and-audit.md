@@ -83,5 +83,6 @@ a wider trivial-candidate list during repro.)
 
 - F1 submitted to VulDB: [submission #919813](https://vuldb.com/submit/919813),
   CVE ID requested. Moderation queue notice cites ~6 weeks.
-- Vendor notification via itsourcecode contact form in progress.
+- Vendor notification: skipped per researcher decision (2026-08-10); vendor has no
+  security contact, VulDB coordination covers vendor notification for this class.
 - F3 / F5 / F6 follow as separate submissions.
