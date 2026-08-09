@@ -45,7 +45,7 @@ Source: `columbans.zip` from the [vendor page](https://itsourcecode.com/free-pro
 
 | ID | Finding | Location | Auth needed | Status |
 |----|---------|----------|-------------|--------|
-| F1 | SQLi → admin auth bypass | `admin/login.php:50` → `includes/member.php:35` | none | **lead candidate** |
+| F1 | SQLi → admin auth bypass | `admin/login.php:50` → `includes/member.php:35` | none | **VERIFIED live 2026-08-09** → [report](../St-Columban-SIMS/sqli-admin-login-bypass/README.md) |
 | F2 | Student portal: no password check + SQLi on `IDNO` | `login.php:67` → `includes/student.php:27` | none | candidate |
 | F3 | Missing authorization: unauth admin creation / password reset | `admin/modules/user/controller.php:20-114` | none | candidate |
 | F4 | Blind SQLi (time-based) | `admin/modules/student/controller.php:394-401` | none | candidate |
@@ -62,8 +62,24 @@ Source: `columbans.zip` from the [vendor page](https://itsourcecode.com/free-pro
   `header.php`/`footer.php`, which do not exist in the tree — direct requests fatal
   before any sink executes. Their `$_GET` reflections are latent, not exploitable.
 
-## 6. Next steps
+## 6. Live verification (2026-08-09)
 
-- Live reproduction of F1 on an era-appropriate stack (Docker `php:5.6-apache` +
-  `mysql:5.7`); capture request/response transcripts.
-- Then write the F1 report; F3/F5/F6 follow as separate submissions.
+F1 reproduced end-to-end on Docker `php:5.6-apache` + `mysql:5.7`:
+
+- Baseline (valid username + wrong password) → rejected as expected.
+- `uname=' OR 1=1 LIMIT 1-- -` → session authenticated as the seeded
+  Administrator (`ACCOUNT_ID=1`, Janno Palacios); dashboard renders with full
+  admin menu. Transcripts: `St-Columban-SIMS/sqli-admin-login-bypass/evidence/`.
+- Environment notes: ext/mysql needed `docker-php-ext-install mysql` on
+  `php:5.6-apache`; the app also depends on output buffering (it prints before
+  `session_start()`), enabled via `php.ini-production`.
+
+**Bonus finding during verification:** the shared seed hash
+`7110eda4d09e062aa5e4a390b0a572ac0d2c0220` cracks to `sha1("1234")` — 6 of 8
+seeded accounts. (Static pass had flagged the hash as uncracked; re-checked with
+a wider trivial-candidate list during repro.)
+
+## 7. Next steps
+
+- F1 report written; vendor notification + VulDB submission pending.
+- F3 / F5 / F6 follow as separate submissions.

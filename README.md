@@ -11,7 +11,7 @@ history mirrors the actual research process (notes → reproduction → report).
 
 | # | Project | Vulnerability | Severity | Status | Report |
 |---|---------|---------------|----------|--------|--------|
-| 1 | itsourcecode St Columban Student Information Management System v1.0 | SQL injection in `/admin/login.php` (`uname` parameter) → admin authentication bypass | Critical | Verification in progress | [research log](research-log/2026-08-09-st-columban-target-selection-and-audit.md) |
+| 1 | itsourcecode St Columban Student Information Management System v1.0 | SQL injection in `/admin/login.php` (`uname` parameter) → admin authentication bypass | Critical (CVSS 9.8) | Reproduced — disclosure pending | [report](St-Columban-SIMS/sqli-admin-login-bypass/README.md) |
 
 Further candidates from the same audit (broken access control, UNION-based SQLi,
 stored XSS) are documented in the research log and will be reported separately.
