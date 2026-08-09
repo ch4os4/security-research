@@ -62,6 +62,18 @@ Administrator (`ACCOUNT_ID=1`). A targeted variant also works:
 | Attack: SQLi in `uname` | [2-sqli-auth-bypass.txt](evidence/2-sqli-auth-bypass.txt) | Login success branch; session cookie issued; no failure alert |
 | Follow session into dashboard | [3-admin-dashboard.txt](evidence/3-admin-dashboard.txt) | Authenticated as **Janno Palacios / Administrator** (lines 226-228) |
 
+Browser-level proof — headless Chrome executing the real attack chain
+(driver page: [`repro/attack-poc.html`](repro/attack-poc.html), auto-submits the
+SQLi login form):
+
+| Before — login page | After — SQLi POST → authenticated dashboard |
+|---|---|
+| ![Login page](evidence/4-login-page.png) | ![Authenticated as Administrator](evidence/5-authenticated-admin-dashboard.png) |
+
+The post-attack dashboard shows the session identity **Janno Palacios /
+Administrator** with the admin-only menu (Entry / Class / Settings). No password
+was ever supplied — the injected `uname` created the session.
+
 Environment & steps: [repro/README.md](repro/README.md). Era-appropriate stack
 is required — the app uses the `ext/mysql` API removed in PHP 7.0.
 

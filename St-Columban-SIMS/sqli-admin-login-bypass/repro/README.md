@@ -26,5 +26,9 @@ code path is untouched.
 3. `bash poc-capture.sh <output-dir>` — runs the 3-step PoC (baseline rejection
    → SQLi login bypass → authenticated dashboard access) and writes full
    request/response transcripts.
+4. Browser-level screenshots: open `attack-poc.html` in any browser (it
+   auto-submits the SQLi login and lands on the admin dashboard), or headless:
+   `chrome --headless=new --virtual-time-budget=12000 --screenshot=out.png
+   file:///path/to/attack-poc.html`.
 
 Captured transcripts from the 2026-08-09 run are in [`../evidence/`](../evidence/).
