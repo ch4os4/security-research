@@ -108,8 +108,8 @@ and reported separately.)
 |------|-------|
 | 2026-08-09 | Discovered during source code audit; statically traced source→sink |
 | 2026-08-09 | Reproduced end-to-end on local Docker stack (transcripts in `evidence/`) |
-| [pending] | Vendor notification via itsourcecode contact channel |
-| [pending] | VulDB submission — CVE ID requested |
+| 2026-08-10 | Submitted to VulDB — [submission #919813](https://vuldb.com/submit/919813); CVE ID requested (moderation ETA ~6 weeks per VulDB queue notice) |
+| [in progress] | Vendor notification via itsourcecode contact channel |
 
 ## References
 

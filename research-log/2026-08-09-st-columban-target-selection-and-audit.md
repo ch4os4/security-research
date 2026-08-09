@@ -79,7 +79,9 @@ F1 reproduced end-to-end on Docker `php:5.6-apache` + `mysql:5.7`:
 seeded accounts. (Static pass had flagged the hash as uncracked; re-checked with
 a wider trivial-candidate list during repro.)
 
-## 7. Next steps
+## 7. Disclosure (2026-08-10)
 
-- F1 report written; vendor notification + VulDB submission pending.
+- F1 submitted to VulDB: [submission #919813](https://vuldb.com/submit/919813),
+  CVE ID requested. Moderation queue notice cites ~6 weeks.
+- Vendor notification via itsourcecode contact form in progress.
 - F3 / F5 / F6 follow as separate submissions.
